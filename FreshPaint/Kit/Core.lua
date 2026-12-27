@@ -172,7 +172,7 @@ A.limits, A.allowed, A.colours = {}, {}, {}
 -- places on the screen that make no sense are dropped, whoever wrote them
 local function fine(n) return type(n) == "number" and n == n and math.abs(n) <= 5000 end
 local function tidy(p)
-  if type(p.ed) == "table" then for k, t in pairs(p.ed) do if type(t) ~= "table" then p.ed[k] = nil else for id, v in pairs(t) do if type(v) ~= "table" then t[id] = nil else
+  if type(p.ed) == "table" then for k, t in pairs(p.ed) do if type(t) ~= "table" then p.ed[k] = nil else for id, v in pairs(t) do if type(v) ~= "table" then t[id] = nil elseif A.cfg.edCheck and A.cfg.edCheck(k, id, v) then else          -- (an addon may check its own kind of parts)
     local function n(key, lo, hi) local q = v[key]; if q ~= nil then v[key] = type(q) == "number" and q == q and A.Clamp(q, lo, hi) or nil end end
     n("x", -600, 600); n("y", -400, 400); n("s", 0.3, 4); n("o", 0.05, 1); for _, q in ipairs({ "rnd", "edge", "cut" }) do n(q, q == "cut" and 1 or 0, q == "rnd" and 8 or q == "edge" and 3 or 24); if v[q] then v[q] = math.floor(v[q] + 0.5) end end n("glow", 0, 1); n("len", 0.1, 1.5); n("back", 0, 1)
     for _, q in ipairs({ "tex", "face" }) do local x = v[q]; if type(x) ~= "string" or #x > 100 or not (x:find("^%l+$") or x:find("^sm:[^|%c]+$")) or x == "own" then v[q] = nil end end
@@ -208,6 +208,7 @@ function A:Default(path) local t, k = walk(A.cfg.defaults, path); return t and t
 
 -- ---------------------------------------------------------------- looks: ready-made ones, and your own on top
 A.lookKeys = {}
+A.keepKeys = {}          -- (sizes and such of the pieces: not part of a look, but of your own layout)
 function A:Look(id)
   for _, l in ipairs(A.cfg.looks) do if l.id == id then return l end end
 end
@@ -233,6 +234,7 @@ function A:KeepLayout(name)
   if name == "" or name == "custom" or A:Look(name) then return false end
   local values = {}
   for path in pairs(A.lookKeys) do values[path] = A.Copy(A:Get(path)) end
+  if next(A.keepKeys) then values.pos = A.Copy(A.db.pos); for path in pairs(A.keepKeys) do values[path] = A.Copy(A:Get(path)) end end          -- (a size or a stand without its place would jump)
   values.ties = values.pos and A.Copy(A.db.ties) or nil
   values.round, values.ed = A.db.round, A.Copy(A.db.ed)          -- (your own layouts keep the roundness and what you changed in the editor)
   A.sv.layouts[name] = values
