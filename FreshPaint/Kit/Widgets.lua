@@ -52,6 +52,8 @@ function U.WorldText(parent, size, key, bold)
   t:SetFont(bold and U.BOLD or U.FONT, size or 13, "OUTLINE")
   return t
 end
+-- writes a text anew, also when it is the same: the game then lays it out again
+function U.Say(t, s) t:SetText(""); t:SetText(s) end
 function U.Flat(parent, key, alpha, layer)
   local t = parent:CreateTexture(nil, layer or "BACKGROUND")
   U.Wear(t, key, alpha, "flat")
