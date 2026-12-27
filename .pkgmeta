@@ -1,0 +1,9 @@
+package-as: FreshPaint
+
+move-folders:
+  FreshPaint/FreshPaint: FreshPaint
+
+ignore:
+  - README.md
+  - LICENSE
+  - .github

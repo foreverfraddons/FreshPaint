@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: |cffe0a87fFresh Paint|r
+## Notes: The game's own windows in one quiet look, each with its own switch. Item levels on your gear, a gear list, and a search at the vendor.
+## Author: Fatedfr
+## Version: 0.1.0
+## SavedVariables: FreshPaintDB
+## IconTexture: Interface\AddOns\FreshPaint\Media\icon
+## OptionalDeps: CommandCenter
+## X-License: All rights reserved
+
+Kit\Core.lua
+Kit\Widgets.lua
+Kit\Arrange.lua
+Kit\Window.lua
+Paint.lua
+Extras.lua
+Main.lua
