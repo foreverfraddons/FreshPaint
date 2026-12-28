@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: |cffe0a87fFresh Paint|r
-## Notes: The game's own windows in one quiet look, each with its own switch, and all of them movable. Item levels on your gear, a gear list, and a search at the vendor. The menu buttons and bags as a slim row, if you like.
+## Notes: The game's own windows in one quiet look, each with its own switch, and all of them movable. Item levels on your gear, a gear list, and a search at the vendor. The menu buttons and bags as a slim row, if you like. Six places for the buttons of the character window.
 ## Author: Fatedfr
-## Version: 0.5.1
+## Version: 0.6.1
 ## SavedVariables: FreshPaintDB
 ## IconTexture: Interface\AddOns\FreshPaint\Media\icon
 ## OptionalDeps: CommandCenter
@@ -20,5 +20,6 @@ Style.lua
 Move.lua
 Extras.lua
 Row.lua
+Pages.lua
 Sketch.lua
 Main.lua
